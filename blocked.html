@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blocked | Focus Practice</title><link rel="stylesheet" href="styles.css"></head>
+<body class="page">
+<main class="blocked">
+  <div class="stamp" id="stamp" aria-hidden="true">Not allowed</div>
+  <h1 id="title">Blocked</h1>
+  <p class="why" id="why"></p>
+  <div class="clockrow">
+    <div><div class="clock mono" id="clock">--:--</div><span class="hint">left in this session</span></div>
+    <p class="hint" id="meta"></p>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+  <p class="nudge" id="nudge"></p>
+  <section id="open"><h2>Open instead</h2><div class="links" id="links"></div></section>
+  <section id="stuck"></section>
+  <div class="row"><button class="btn ghost" id="close">Close this tab</button></div>
+</main>
+<script type="module" src="blocked.js"></script>
+</body>
+</html>

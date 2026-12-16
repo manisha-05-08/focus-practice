@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard | Focus Practice</title><link rel="stylesheet" href="styles.css"></head>
+<body class="page">
+<main class="dash">
+  <header class="dash-head">
+    <h1>Your practice log</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <section class="stat-row" id="stats"></section>
+
+  <section class="two">
+    <div class="panel"><h2>Sessions per week</h2><div class="chart" id="weekChart"></div></div>
+    <div class="panel"><h2>Blocked attempts per session</h2><div class="chart" id="blockChart"></div><p class="hint">Oldest to newest. This line should fall over time.</p></div>
+  </section>
+
+  <section class="two">
+    <div class="panel"><h2>Topics to study</h2><div id="gaps"></div></div>
+    <div class="panel"><h2>Recent sessions</h2><div class="scroll"><table id="hist"></table></div></div>
+  </section>
+
+  <section class="panel"><h2>Stuck notes</h2><div id="notes"></div></section>
+
+  <section class="panel">
+    <h2>Settings</h2>
+    <p class="hint" id="lockmsg" hidden>Settings are locked while a session is running. That is the point.</p>
+    <form id="form" class="settings">
+      <div><label for="s-allow">Allowed during sessions <i>(one domain per line)</i></label><textarea id="s-allow" rows="9"></textarea></div>
+      <div><label for="s-unlock">Opened by the stuck flow <i>(never includes AI)</i></label><textarea id="s-unlock" rows="9"></textarea></div>
+      <div><label for="s-block">Extra domains to always block</label><textarea id="s-block" rows="4" placeholder="optional"></textarea></div>
+      <div class="nums">
+        <div><label for="s-delay">Wait before search can unlock (min)</label><input id="s-delay" type="number" min="1" max="120"></div>
+        <div><label for="s-unlockmin">Search stays unlocked for (min)</label><input id="s-unlockmin" type="number" min="1" max="60"></div>
+        <div><label for="s-chars">Minimum note length (characters)</label><input id="s-chars" type="number" min="0" max="500"></div>
+      </div>
+      <div class="row gap">
+        <button class="btn primary" type="submit">Save settings</button>
+        <button class="btn ghost" type="button" id="reset">Reset to defaults</button>
+        <span class="hint" id="saved"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Your data</h2>
+    <div class="row gap">
+      <button class="btn ghost" id="export">Export JSON</button>
+      <button class="btn quiet" id="clear">Clear all history</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>
